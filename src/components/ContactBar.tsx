@@ -44,24 +44,29 @@ export function ContactBar({ t, lang }: { t: Content; lang: Locale }) {
           </a>
         </ShowAfterScroll>
 
-        {/* Computador */}
-        <ShowAfterScroll className="fixed right-6 bottom-6 z-50 hidden flex-col items-end gap-2.5 md:flex">
-          <a
-            href={tel}
-            className="flex min-h-11 items-center gap-2 rounded-full border border-lime/50 bg-deep px-5 text-sm font-medium text-lime shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)] transition-colors hover:border-lime"
-          >
-            <Phone aria-hidden strokeWidth={1.75} className="size-4" />
-            {l.callLong} {pretty}
-          </a>
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-12 items-center gap-2 rounded-full bg-lime px-6 text-[15px] font-medium text-ink shadow-[0_8px_24px_-8px_rgba(0,0,0,0.45)] transition-colors hover:bg-white"
-          >
-            <MessageCircle aria-hidden strokeWidth={1.75} className="size-[18px]" />
-            {t.cta.floatingLabel}
-          </a>
+        {/* Computador: una sola pastilla, igual a la del kit de reseñas */}
+        <ShowAfterScroll className="fixed right-6 bottom-6 z-50 hidden md:block">
+          <div className="flex items-center gap-1.5 rounded-full border border-lime/40 bg-deep p-2 shadow-[0_12px_32px_-10px_rgba(0,0,0,0.55)]">
+            <a
+              href={tel}
+              title={`${l.callLong} ${pretty}`}
+              aria-label={`${l.callLong} ${pretty}`}
+              className="flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-lime transition-colors hover:bg-white/10"
+            >
+              <Phone aria-hidden strokeWidth={1.75} className="size-4" />
+              <span className="lg:hidden">{l.call}</span>
+              <span className="hidden lg:inline">{pretty}</span>
+            </a>
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-10 items-center gap-2 rounded-full bg-lime px-4 text-sm font-medium text-ink transition-colors hover:bg-white"
+            >
+              <MessageCircle aria-hidden strokeWidth={1.75} className="size-4" />
+              {l.message}
+            </a>
+          </div>
         </ShowAfterScroll>
       </aside>
     </>

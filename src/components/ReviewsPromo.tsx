@@ -1,59 +1,107 @@
-import { ArrowUpRight, MessageCircle, Printer, QrCode } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowUpRight, QrCode, Star, X } from "lucide-react";
 import type { Locale } from "@/content/config";
-import { reviews, reviewsPath } from "@/content/resenas";
-import { reviewsStory } from "@/content/resenasStory";
-import { Reveal } from "./Reveal";
-import { Highlight } from "./Section";
-import { StoryPhoto } from "./ReviewsStory";
+import { reviewsPath } from "@/content/resenas";
 
-const ICONS = [QrCode, Printer, MessageCircle];
+// Aviso flotante y pequeño que lleva al kit gratis de reseñas.
+// Aparece al bajar un poco (no tapa la portada) y se puede cerrar.
+const copy: Record<Locale, { tag: string; title: string; cta: string; close: string }> = {
+  es: { tag: "Kit gratis", title: "Más reseñas en Google", cta: "Crear mi kit", close: "Cerrar aviso" },
+  en: { tag: "Free kit", title: "More Google reviews", cta: "Create my kit", close: "Close notice" },
+};
+const KEY = "clew-kit-resenas-cerrado";
 
-// Sección del inicio que lleva al kit gratis de reseñas.
-// Cuenta el problema real (el cliente feliz que nunca deja la reseña)
-// antes de mostrar lo que se lleva el negocio.
 export function ReviewsPromo({ lang }: { lang: Locale }) {
-  const t = reviews[lang].promo;
-  const s = reviewsStory[lang];
+  const t = copy[lang];
+  const [closed, setClosed] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const [nearEnd, setNearEnd] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 480);
+    // Se lee después del primer pintado: si ya lo cerró en esta visita, no vuelve a salir.
+    const id = window.requestAnimationFrame(() => {
+      let wasClosed = false;
+      try {
+        wasClosed = window.sessionStorage.getItem(KEY) === "1";
+      } catch {}
+      setClosed(wasClosed);
+      onScroll();
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Se esconde al llegar al formulario final y al pie de página, para no tapar
+    // los botones, los enlaces ni el aviso de privacidad.
+    const ends = [document.getElementById("agenda"), document.querySelector("footer")].filter(Boolean) as Element[];
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) seen.add(e.target);
+        else seen.delete(e.target);
+      }
+      setNearEnd(seen.size > 0);
+    });
+    ends.forEach((el) => io.observe(el));
+
+    return () => {
+      io.disconnect();
+      window.cancelAnimationFrame(id);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const close = () => {
+    setClosed(true);
+    try {
+      window.sessionStorage.setItem(KEY, "1");
+    } catch {}
+  };
+
+  if (closed) return null;
+
   return (
-    <section className="bg-white px-5 py-16 md:px-8 md:py-24">
-      <Reveal className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full bg-[#fef7e0] px-3.5 py-1.5 text-sm font-medium">
-            {t.kicker}
-          </p>
-          <h2 className="mt-5 text-[2.1rem] leading-[1.08] font-medium tracking-tight text-balance md:text-5xl">
-            {s.title} <Highlight tone="sand">{s.highlight}</Highlight>
-          </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate">{s.intro}</p>
-          <ul className="mt-8 space-y-4">
-            {t.items.map((item, i) => {
-              const Icon = ICONS[i];
-              return (
-                <li key={item.title} className="flex items-start gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-deep text-lime">
-                    <Icon aria-hidden className="size-5" />
-                  </span>
-                  <span>
-                    <span className="block font-medium">{item.title}</span>
-                    <span className="block text-slate">{item.text}</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a
-              href={reviewsPath[lang]}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 font-medium text-lime transition-colors hover:bg-deep"
-            >
-              {t.cta}
-              <ArrowUpRight aria-hidden strokeWidth={1.75} className="size-5" />
-            </a>
-            <span className="text-sm text-ink/55">{s.note}</span>
-          </div>
-        </div>
-        <StoryPhoto lang={lang} src="/resenas/restaurante.jpg" />
-      </Reveal>
-    </section>
+    <aside
+      aria-label={t.title}
+      className={`fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 transition-all duration-300 md:inset-x-auto md:bottom-6 md:left-6 ${
+        scrolled && !nearEnd ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+      }`}
+    >
+      <div className="flex items-center gap-3 rounded-full border border-lime/40 bg-deep py-2 pr-2 pl-2 text-white shadow-[0_12px_32px_-10px_rgba(0,0,0,0.55)] md:w-max">
+        <a href={reviewsPath[lang]} className="group flex min-w-0 flex-1 items-center gap-3">
+          {/* Miniatura: el aviso impreso con QR y 5 estrellas que recibe el negocio */}
+          <span
+            aria-hidden
+            className="relative -my-5 ml-1 flex w-[52px] shrink-0 -rotate-6 flex-col items-center rounded-xl bg-white px-1.5 pt-1.5 pb-1 text-ink shadow-[0_8px_18px_-6px_rgba(0,0,0,0.6)] ring-2 ring-lime transition-transform duration-300 group-hover:rotate-0 group-hover:scale-105"
+          >
+            <QrCode className="size-9" strokeWidth={1.5} />
+            <span className="mt-0.5 flex gap-px">
+              {Array.from({ length: 5 }, (_, i) => (
+                <Star key={i} className="size-[7px] fill-[#fbbc04] text-[#fbbc04]" strokeWidth={0} />
+              ))}
+            </span>
+            <span className="absolute -top-2 -right-2.5 rounded-full bg-lime px-1.5 py-px text-[10px] leading-4 font-semibold text-ink shadow">+1</span>
+          </span>
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block text-[11px] font-medium tracking-wide text-lime uppercase">{t.tag}</span>
+            <span className="block text-[15px] whitespace-nowrap font-medium">{t.title}</span>
+          </span>
+          <span className="hidden min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-lime px-4 text-sm font-medium text-ink transition-colors group-hover:bg-white sm:inline-flex">
+            {t.cta}
+            <ArrowUpRight aria-hidden strokeWidth={1.75} className="size-4" />
+          </span>
+          <ArrowUpRight aria-hidden strokeWidth={1.75} className="size-5 shrink-0 text-lime sm:hidden" />
+        </a>
+        <button
+          type="button"
+          onClick={close}
+          aria-label={t.close}
+          className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          <X aria-hidden strokeWidth={1.75} className="size-4" />
+        </button>
+      </div>
+    </aside>
   );
 }
