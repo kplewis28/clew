@@ -9,6 +9,7 @@ import { Hero } from "@/components/Hero";
 import { HeroIntro } from "@/components/HeroIntro";
 import { Marquee } from "@/components/Marquee";
 import { Products } from "@/components/Products";
+import { ReviewsPromo } from "@/components/ReviewsPromo";
 import { Services } from "@/components/Services";
 import { Steps } from "@/components/Steps";
 import { Trust } from "@/components/Trust";
@@ -91,6 +92,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Hero t={t} />
         <Marquee t={t} />
         <Cases t={t} />
+        <ReviewsPromo lang={lang} />
         <Testimonials t={t} />
         <Services t={t} />
         <Steps t={t} />

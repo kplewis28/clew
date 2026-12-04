@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { calculatorPath, localePath, privacyPath, siteUrl } from "@/content/config";
 import { servicePath, services } from "@/content/services";
 import { guidePath, guides, guidesPath } from "@/content/guides";
+import { reviewsPath } from "@/content/resenas";
 
 const url = (path: string) => new URL(path, siteUrl).toString();
 
@@ -54,6 +55,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
       alternates: { languages: { "es-CO": url(calculatorPath.es), en: url(calculatorPath.en) } },
+    })),
+    ...(["es", "en"] as const).map((lang) => ({
+      url: url(reviewsPath[lang]),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: { languages: { "es-CO": url(reviewsPath.es), en: url(reviewsPath.en) } },
     })),
     ...(["es", "en"] as const).map((lang) => ({
       url: url(privacyPath[lang]),
