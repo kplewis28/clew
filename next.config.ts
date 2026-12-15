@@ -43,8 +43,11 @@ const nextConfig: NextConfig = {
       { source: "/es", destination: "/", permanent: true },
       { source: "/es/privacidad", destination: "/privacidad", permanent: true },
       { source: "/es/calculadora", destination: "/calculadora", permanent: true },
-      { source: "/es/revisar", destination: "/revisar", permanent: true },
-      { source: "/es/resenas", destination: "/resenas", permanent: true },
+      // Revisión y kit de reseñas gratis ocultos (dic 2026: ya no ofrecemos cosas gratis).
+      // El código de esas páginas sigue en el repo; para volver a mostrarlas, quita estas 3 líneas.
+      { source: "/:page(revisar|resenas)", destination: "/", permanent: false },
+      { source: "/es/:page(revisar|resenas)", destination: "/", permanent: false },
+      { source: "/en/:page(revisar|resenas)", destination: "/en", permanent: false },
       { source: "/es/demo-procesos", destination: "/demo-procesos", permanent: true },
       { source: "/es/:service(paginas-web|sistemas-a-medida|perfil-de-google)", destination: "/:service", permanent: true },
       { source: "/es/guias", destination: "/guias", permanent: true },
@@ -58,8 +61,6 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/es" },
       { source: "/privacidad", destination: "/es/privacidad" },
       { source: "/calculadora", destination: "/es/calculadora" },
-      { source: "/revisar", destination: "/es/revisar" },
-      { source: "/resenas", destination: "/es/resenas" },
       { source: "/demo-procesos", destination: "/es/demo-procesos" },
       { source: "/:service(paginas-web|sistemas-a-medida|perfil-de-google)", destination: "/es/:service" },
       { source: "/guias", destination: "/es/guias" },
