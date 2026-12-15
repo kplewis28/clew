@@ -42,9 +42,9 @@ export function About({ t }: { t: Content }) {
         </div>
 
         <div>
-          <p className="text-sm tracking-[0.16em] text-lime uppercase">{a.kicker}</p>
-          <h2 className="mt-5 text-[2.6rem] leading-[1.02] font-medium tracking-[-0.035em] text-balance md:text-7xl">
-            {a.name} <span className="text-lime">{a.role}</span>
+          <p className="font-mono text-xs tracking-[0.16em] text-lime uppercase">{a.kicker}</p>
+          <h2 className="mt-5 text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance md:text-7xl">
+            {a.name} <span className="font-serif font-normal tracking-normal text-lime italic">{a.role}</span>
           </h2>
           {a.lines.map((line) => (
             <p key={line} className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">

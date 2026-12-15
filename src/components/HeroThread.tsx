@@ -33,11 +33,32 @@ function smooth(pts: P[], steps = 10): P[] {
 // El enredo (el caos de la intro) y un hilo lima que lo atraviesa y sale hasta
 // el botón. Al pasar el cursor o el dedo, los hilos se apartan: se "desenreda".
 type Def = { word: string; phon: string; text: string };
+type Node = { tag: string; problem: string; solution: string };
+type Spot = { x: number; y: number; side: "l" | "r" };
 
-export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hintTouch: string; words: string[]; def: Def }) {
+export function HeroThread({ hint, hintTouch, words, def, nodes }: { hint: string; hintTouch: string; words: string[]; def: Def; nodes: Node[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [touched, setTouched] = useState(false);
   const [drawn, setDrawn] = useState(false);
+  // Dónde está cada nudo y cuántos ha alcanzado ya el hilo al dibujarse
+  const [spots, setSpots] = useState<Spot[]>([]);
+  const [reached, setReached] = useState(0);
+  const [mobileView, setMobileView] = useState(false);
+  const [stageB, setStageB] = useState(0);
+  const activeRef = useRef(-1);
+  // En el celular cabe una tarjeta a la vez: rotan entre los nudos
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    if (!mobileView || reached < nodes.length) {
+      setActive(Math.max(0, reached - 1));
+      return;
+    }
+    const id = window.setInterval(() => setActive((a) => (a + 1) % nodes.length), 3200);
+    return () => window.clearInterval(id);
+  }, [mobileView, reached, nodes.length]);
+  useEffect(() => {
+    activeRef.current = mobileView && reached > 0 ? active : -1;
+  }, [active, mobileView, reached]);
 
   useEffect(() => {
     const cv = canvas.current;
@@ -52,6 +73,9 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
     let labels: { p: P; w: string; phase: number }[] = [];
     let doneOnce = false;
     let lens: number[] = [];
+    let knotAt: number[] = [];
+    let knotPts: P[] = [];
+    let shown = 0;
     const ptr = { x: -9999, y: -9999, active: false };
     let started = -1;
 
@@ -68,7 +92,8 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
       // Celular: el "escenario" del enredo va de debajo del menú hasta un poco antes del titular
       const h1 = hero.querySelector("h1")?.getBoundingClientRect();
       const S0 = H * 0.07;
-      const S1 = mobile && h1 ? Math.min(H * 0.49, h1.top - r.top - 90) : H * 0.49;
+      // En el celular se deja espacio bajo el enredo para la tarjeta de cada nudo
+      const S1 = mobile && h1 ? Math.min(H * 0.49, h1.top - r.top - 160) : H * 0.49;
       const sy = (f: number) => S0 + f * (S1 - S0);
       hero.style.setProperty("--stage-b", `${S1}px`);
       const rand = rng(7);
@@ -104,6 +129,7 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
         ? [{ x: W * 0.74, y: sy(0.26) }, { x: W * 0.32, y: sy(0.5) }, { x: W * 0.7, y: sy(0.74) }]
         : [{ x: W * 0.8, y: H * 0.27 }, { x: W * 0.62, y: H * 0.52 }, { x: W * 0.84, y: H * 0.72 }];
       const way: P[] = [{ x: W + 60, y: mobile ? sy(0.06) : H * 0.1 }];
+      const knotIdx: number[] = [];
       knots.forEach((c, i) => {
         // tramo que deambula antes de cada nudo
         way.push({ x: c.x + (r2() - 0.5) * (mobile ? 90 : 220), y: c.y - (mobile ? 50 : 90) + (r2() - 0.5) * 40 });
@@ -113,6 +139,7 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
         const dir = i % 2 ? -1 : 1;
         const turns = 1.2 + r2() * 0.5;
         const steps = Math.round(10 * turns);
+        knotIdx.push(way.length + Math.round(steps / 2));
         for (let a = 0; a <= steps; a++) {
           const ang = (a / steps) * Math.PI * 2 * turns * dir;
           const ex = Math.cos(ang) * rx, ey = Math.sin(ang) * ry;
@@ -125,6 +152,12 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
       thread = smooth(way, 12);
       lens = [0];
       for (let i = 1; i < thread.length; i++) lens.push(lens[i - 1] + Math.hypot(thread[i].x - thread[i - 1].x, thread[i].y - thread[i - 1].y));
+      // Cada tarjeta aparece cuando el hilo llega a la mitad de su nudo
+      knotAt = knotIdx.map((k) => lens[Math.min(lens.length - 1, k * 12)]);
+      setMobileView(mobile);
+      setStageB(S1);
+      knotPts = knots;
+      setSpots(knots.map((c, i) => ({ x: c.x, y: c.y, side: mobile ? (i === 1 ? "r" : "l") : i === 1 ? "r" : "l" })));
     };
 
     const push = (p: P, t: number, amp: number, phase: number, k: number): P => {
@@ -170,11 +203,11 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
       }
 
       // Tareas sueltas
-      ctx.font = `500 ${W < 768 ? 13 : 14}px Inter, "Helvetica Neue", Arial, sans-serif`;
+      ctx.font = `600 ${W < 768 ? 14 : 16}px Inter, "Helvetica Neue", Arial, sans-serif`;
       ctx.textAlign = "center";
       for (const lb of labels) {
         const q = push(lb.p, t, 6, lb.phase, 80);
-        ctx.fillStyle = "rgba(246,246,242,0.34)";
+        ctx.fillStyle = "rgba(246,246,242,0.62)";
         ctx.fillText(lb.w, q.x, q.y);
       }
 
@@ -185,6 +218,11 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
       }
       if (ease > 0) {
         const L = lens[lens.length - 1] * ease;
+        const n = knotAt.filter((k) => L >= k).length;
+        if (n !== shown) {
+          shown = n;
+          setReached(n);
+        }
         ctx.beginPath();
         let head = thread[0];
         for (let i = 0; i < thread.length && lens[i] <= L; i++) {
@@ -204,6 +242,22 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
         ctx.fillStyle = "#dfff6a";
         ctx.fill();
         ctx.shadowBlur = 0;
+      }
+
+      // Celular: el nudo de la tarjeta activa late con un anillo lima
+      const ai = activeRef.current;
+      if (ai >= 0 && knotPts[ai]) {
+        const k = knotPts[ai];
+        const pulse = (t * 0.9) % 1;
+        ctx.beginPath();
+        ctx.arc(k.x, k.y, 26 + pulse * 22, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(223,255,106,${0.7 * (1 - pulse)})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(k.x, k.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#dfff6a";
+        ctx.fill();
       }
 
       if (!still) raf = requestAnimationFrame(frame);
@@ -240,11 +294,55 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
       hero.removeEventListener("pointerdown", move);
       hero.removeEventListener("pointerleave", leave);
     };
-  }, [words]);
+  }, [words, nodes]);
 
   return (
     <>
       <canvas ref={canvas} aria-hidden className="hero-wall pointer-events-none absolute inset-0 -z-10" />
+      {/* Una tarjeta en cada nudo: qué problema se desenreda y cómo lo resuelve el sistema */}
+      <ol className="pointer-events-none absolute inset-0 -z-[5]">
+        {spots.map((s, i) => {
+          const node = nodes[i];
+          if (!node) return null;
+          const on = reached > i && (!mobileView || active === i);
+          const gap = mobileView ? 40 : 78;
+          const lift = !mobileView && i === 0 ? -72 : 0;
+          const style = mobileView
+            ? { top: stageB + 2, left: 20, right: 20 }
+            : { top: s.y + lift, ...(s.side === "l" ? { right: `calc(100% - ${s.x - gap}px)` } : { left: s.x + gap }) };
+          return (
+            <li
+              key={node.tag}
+              style={style}
+              className={`absolute transition-all duration-500 ease-out ${mobileView ? (on ? "opacity-100" : "translate-y-2 opacity-0") : `-translate-y-1/2 w-72 ${on ? "opacity-100" : "translate-x-2 opacity-0"}`}`}
+            >
+              <div className="rounded-2xl border border-white/10 bg-[#F4F1EA] text-[#0F150F] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)]">
+                <p className={`flex items-center justify-between gap-3 ${mobileView ? "px-4 pt-3" : "px-4 pt-4"}`}>
+                  <span className="flex items-baseline gap-2">
+                    <span className="font-mono text-[0.7rem] text-[#4657F5]">0{i + 1}</span>
+                    <span className={`font-extrabold tracking-[-0.02em] text-[#0F150F] ${mobileView ? "text-lg" : "text-xl"}`}>{node.tag}</span>
+                  </span>
+                  {mobileView ? (
+                    <span aria-hidden className="flex gap-1">
+                      {nodes.map((_, j) => (
+                        <span key={j} className={`h-1.5 rounded-full ${j === i ? "w-4 bg-[#4657F5]" : "w-1.5 bg-[#4657F5]/25"}`} />
+                      ))}
+                    </span>
+                  ) : (
+                    <span aria-hidden className="size-2 rounded-full bg-[#4657F5]" />
+                  )}
+                </p>
+                <p className={`text-[#0F150F]/70 line-through decoration-[#0F150F]/40 ${mobileView ? "px-4 pt-1 text-[0.85rem] leading-snug" : "px-4 pt-1.5 text-[0.9rem] leading-snug"}`}>
+                  {node.problem}
+                </p>
+                <p className={`font-semibold tracking-[-0.01em] ${mobileView ? "px-4 pt-1.5 pb-3.5 text-[0.95rem] leading-snug" : "px-4 pt-2 pb-4 text-base leading-snug"}`}>
+                  <span className="rounded-[0.15em] bg-[#DFFF6A] box-decoration-clone px-[0.15em]">{node.solution}</span>
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
       {/* Qué significa el hilo: la definición de la palabra clew */}
       <p
         className={`pointer-events-none absolute right-[5%] bottom-[12%] hidden max-w-[17rem] border-l-2 border-lime pl-4 transition-all duration-700 lg:block ${drawn ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
@@ -256,7 +354,7 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
       </p>
       {/* Celular: definición y pista dentro del "escenario" de arriba */}
       <p
-        className={`pointer-events-none absolute top-[calc(var(--stage-b,42%)-3.2rem)] left-5 max-w-[60%] border-l-2 border-lime pl-3 transition-all duration-700 lg:hidden ${drawn ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
+        className={`pointer-events-none absolute top-[calc(var(--stage-b,42%)-3.2rem)] left-5 max-w-[60%] border-l-2 border-lime pl-3 transition-all duration-700 hidden ${drawn ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
       >
         <span className="block text-[0.8rem] text-white">
           <span className="font-medium text-lime">{def.word}</span> <span className="text-white/50">{def.phon}</span>
@@ -265,7 +363,7 @@ export function HeroThread({ hint, hintTouch, words, def }: { hint: string; hint
       </p>
       <p
         aria-hidden
-        className={`pointer-events-none absolute top-[10.5%] left-5 flex items-center gap-2 text-[0.65rem] tracking-[0.14em] text-white/45 uppercase transition-opacity duration-700 md:hidden ${touched ? "opacity-0" : "opacity-100"}`}
+        className={`pointer-events-none absolute top-[10.5%] left-5 flex items-center gap-2 text-[0.65rem] tracking-[0.14em] text-white/45 uppercase transition-opacity duration-700 md:hidden ${touched || reached > 0 ? "opacity-0" : "opacity-100"}`}
       >
         <span className="size-1.5 rounded-full bg-lime" />
         {hintTouch}

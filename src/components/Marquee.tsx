@@ -1,23 +1,18 @@
-import { Sparkle } from "lucide-react";
 import type { Content } from "@/content";
 
-// Cinta lima con lo que hace clew. Es decorativa: los mismos servicios
-// aparecen como texto real más abajo, en "Lo que puedo hacer".
+// Cinta lima con lo que resuelve un sistema de clew. Es decorativa.
 export function Marquee({ t }: { t: Content }) {
-  const words = Array.from({ length: 2 }, () => t.marquee).flat();
+  const words = Array.from({ length: 3 }, () => t.marquee).flat();
 
   return (
-    <div aria-hidden className="overflow-hidden bg-lime py-4 text-ink md:py-5">
+    <div aria-hidden className="overflow-hidden bg-lime py-4 text-deep md:py-5">
       <div className="marquee-track flex w-max">
         {[0, 1].map((copy) => (
           <ul key={copy} className="flex shrink-0 items-center">
             {words.map((word, index) => (
-              <li
-                key={index}
-                className="flex items-center text-xl font-extrabold tracking-tight uppercase italic md:text-2xl"
-              >
-                <span className="px-6 md:px-8">{word}</span>
-                <Sparkle strokeWidth={2} className="size-4 md:size-5" />
+              <li key={index} className="flex items-center font-mono text-sm font-medium tracking-[0.14em] uppercase md:text-base">
+                <span className="px-5 md:px-7">{word}</span>
+                <span className="text-deep/70">✳</span>
               </li>
             ))}
           </ul>

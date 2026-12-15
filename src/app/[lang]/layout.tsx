@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, Instrument_Serif, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { dictionaries } from "@/content";
 import {
@@ -20,6 +20,10 @@ const inter = Inter({
   style: ["normal", "italic"],
   display: "swap",
 });
+
+// Acentos de la marca nueva: cursiva editorial y mono técnica para rótulos.
+const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400", style: ["italic"], display: "swap" });
+const mono = IBM_Plex_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 export const dynamicParams = false;
 
@@ -71,7 +75,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={htmlLang[lang]} className={`${inter.variable} antialiased`} suppressHydrationWarning>
+    <html lang={htmlLang[lang]} className={`${inter.variable} ${serif.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script
           // Decide antes de pintar si se muestra la intro (solo la primera vez por visita, solo en el inicio)

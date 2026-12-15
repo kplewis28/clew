@@ -29,7 +29,7 @@ export const es = {
       "Diseñamos y construimos con IA herramientas a la medida de tu negocio: sistemas para tus procesos, páginas web propias y tu perfil en Google. Cuéntanos qué te quita tiempo y lo conversamos.",
     keywords: [
       "software a la medida para pequeñas empresas",
-      "herramientas internas para pymes",
+      "herramientas internas para negocios",
       "sistemas de pedidos e inventario a medida",
       "páginas web a medida sin mensualidad",
       "perfil de Google para negocios",
@@ -63,6 +63,12 @@ export const es = {
     replay: "Ver intro",
     tangleWords: ["pedidos", "WhatsApp", "facturas", "Excel", "cotizaciones", "inventario", "citas", "cobros", "correos", "pendientes"],
     clewDef: { word: "clew", phon: "/klu/", text: "El hilo que te guía para salir de un laberinto." },
+    // Una tarjeta en cada nudo del hilo: el problema y cómo lo resuelve el sistema.
+    nodes: [
+      { tag: "Pedidos", problem: "Los pedidos se pierden entre chats.", solution: "Entran solos a un tablero, con fecha y pago." },
+      { tag: "Cotizaciones", problem: "Cada cotización te toma una hora.", solution: "Sale en minutos con tus precios y llega por WhatsApp." },
+      { tag: "Cobros", problem: "Persigues los pagos uno por uno.", solution: "El recordatorio sale solo y ves quién te debe." },
+    ],
     threadHint: "Pasa el cursor por el enredo",
     live: {
       time: "11:47 p. m.",
@@ -91,13 +97,13 @@ export const es = {
     titleMid: "todo",
     titleHighlight: "a mano.",
     subtitle:
-      "Diseñamos páginas web y sistemas a la medida de tu negocio, para que recuperes tu tiempo.",
+      "Armamos sistemas a la medida para tus pedidos, cotizaciones y cobros, para que tu negocio no dependa del WhatsApp.",
     note: "Nos escribes por WhatsApp y lo conversamos con calma.",
     casesLink: "Ver casos reales",
     cta: "Cuéntanos qué te quita tiempo",
     ctaMessage: "Hola, vi la página de clew. Lo que más tiempo me quita en mi negocio es: ",
-    checkLink: "¿Ya tienes página? Revísala gratis",
-    checkHref: "/revisar",
+    checkLink: "Mira cómo funciona",
+    checkHref: "#como-funciona-sistema",
     trustLine: "La primera conversación no tiene costo · Casos reales en Suiza",
     photoAlt: "Imagen ilustrativa creada con IA: una consultora conversa con el dueño de un negocio en una mesa de trabajo",
     chips: [
@@ -107,7 +113,41 @@ export const es = {
     ],
   },
 
-  marquee: ["Páginas web", "Sistemas a medida", "Perfil de Google", "Herramientas propias"],
+  marquee: ["Pedidos", "Cotizaciones", "Inventario", "Cobros", "Agenda", "Reportes"],
+
+  // Cómo se ve un sistema funcionando (components/Flow.tsx).
+  flow: {
+    kicker: "Cómo funciona",
+    title: "Lo que llega revuelto,",
+    highlight: "sale en orden.",
+    subtitle: "No vendo un programa genérico. Tomo lo que hoy vive en tu WhatsApp, tu Excel o tu cuaderno y lo convierto en un sistema que tu equipo entiende el primer día.",
+    steps: [
+      { label: "01 · Hoy", title: "Llega por WhatsApp", chat: [], text: "Tu cliente escribe como siempre." },
+      { label: "02 · Tu sistema", title: "Queda anotado solo", chat: [], text: "Cliente, producto, fecha y pago en un solo lugar. Nadie copia nada a mano." },
+      { label: "03 · Tú", title: "Te avisa a tiempo", chat: [], text: "Recordatorios de entrega y de cobro que salen solos, con tu nombre." },
+    ],
+    // Datos de ejemplo de la demo animada
+    demo: {
+      contact: "Laura · cliente",
+      messages: [
+        { text: "Hola! ¿me separas 2 tortas de mango para el 24?", time: "9:41 p. m." },
+        { text: "ya te consigné, te mando foto 🙌", time: "9:43 p. m." },
+      ],
+      order: "Pedido N.º 015",
+      rows: [
+        { label: "Cliente", value: "Laura M." },
+        { label: "Producto", value: "2 tortas mango" },
+        { label: "Entrega", value: "24 dic" },
+        { label: "Pago", value: "Recibido ✓" },
+      ],
+      stamp: "Anotado",
+      alerts: [
+        { time: "23 dic · 9:00 a. m.", text: "Recordatorio enviado a Laura: “Tu pedido sale mañana”" },
+        { time: "Hoy", text: "15 pedidos de diciembre · 0 sin pagar" },
+      ],
+      replay: "Ver de nuevo",
+    },
+  },
 
   statement: {
     title: "Tus procesos son únicos.",
@@ -132,29 +172,45 @@ export const es = {
     ],
   },
 
+  // Personas reales trabajando: para quién es un sistema de clew (components/People.tsx).
+  people: {
+    kicker: "Para quién es",
+    title: "Para quien trabaja con las manos",
+    highlight: "y no con el computador.",
+    subtitle: "Tú haces lo que sabes hacer. El sistema se encarga de anotar, cotizar, recordar y cobrar.",
+    items: [
+      { photo: "/personas/pintor.jpg", alt: "Pintor con overol rojo pintando una pared de amarillo", who: "Pintores y contratistas", system: "Cotizaciones que salen solas" },
+      { photo: "/personas/tienda.jpg", alt: "Mujer revisando pedidos en su celular junto a un cuaderno", who: "Tiendas que venden por WhatsApp", system: "Pedidos anotados solos" },
+      { photo: "/personas/bodega.jpg", alt: "Trabajadora revisando existencias en una bodega", who: "Bodegas y distribuidoras", system: "Inventario al día" },
+      { photo: "/personas/limpieza.jpg", alt: "Mujer limpiando el piso de una casa", who: "Servicios a domicilio", system: "Agenda y recordatorios" },
+    ],
+    tag: "Su sistema",
+    note: "Fotos ilustrativas.",
+  },
+
   services: {
-    title: "Lo que hacemos",
-    highlight: "por tu negocio.",
-    subtitle: "Empezamos por lo que más te urge.",
+    title: "Lo que construyo",
+    highlight: "para tu operación.",
+    subtitle: "Empiezo por el área que más tiempo te quita. Cuando esa funciona, seguimos con la siguiente.",
     more: "Ver más",
     cta: "Preguntar por WhatsApp",
     items: [
       {
         icon: icon("systems"),
-        title: "Sistemas a medida",
-        text: "Pedidos, inventario, cotizaciones y reportes, hechos a cómo ya trabajas.",
+        title: "Sistemas internos a la medida",
+        text: "Pedidos que entran solos desde WhatsApp, cotizaciones en minutos, inventario al día y un panel donde ves cómo va tu negocio. Hechos a cómo ya trabajas y desde el celular.",
         href: "/sistemas-a-medida",
       },
       {
         icon: icon("web"),
-        title: "Páginas web a medida",
-        text: "Con tu marca, en tu propio dominio y sin mensualidad.",
+        title: "Tu página, conectada a tu sistema",
+        text: "El cliente pide, reserva o cotiza en tu página y te llega ordenado al sistema. Nada se pierde en el chat.",
         href: "/paginas-web",
       },
       {
         icon: icon("maps"),
-        title: "Tu negocio en Google",
-        text: "Tu perfil listo para que te encuentren en Google Maps, con fotos, horarios y reseñas.",
+        title: "Reportes que llegan solos",
+        text: "Cada semana sabes cuánto vendiste, qué se movió más y qué quedó pendiente, sin abrir un Excel.",
         href: "/perfil-de-google",
       },
     ],
@@ -203,7 +259,7 @@ export const es = {
     items: [
       {
         title: "Te escuchamos",
-        meta: "Por WhatsApp, sin costo",
+        meta: "Por WhatsApp",
         text: "Nos cuentas cómo trabajas hoy y qué te quita tiempo. Te mostramos un bosquejo con la propuesta.",
       },
       {
@@ -405,7 +461,7 @@ export const es = {
 
   testimonials: {
     title: "Lo que dicen",
-    highlight: "nuestros clientes.",
+    highlight: "los que ya lo usan.",
     items: [
       {
         quote:
@@ -547,7 +603,7 @@ about: {
       {
         question: "¿Cuánto cuesta?",
         answer:
-          "Las páginas web empiezan desde USD 500 y los sistemas se cotizan según lo que necesites. La primera conversación no tiene costo y sales con una propuesta clara: qué se construye, cuánto cuesta y cuánto demora.",
+          "Cada sistema se cotiza según lo que necesitas. Después de la primera conversación sales con una propuesta clara: qué se construye, cuánto cuesta y cuánto demora.",
       },
       {
         question: "¿Qué pasa si algo falla?",
@@ -560,9 +616,9 @@ about: {
           "Sí. Partimos de lo que ya tienes: tu WhatsApp, tu Excel, tu sistema de facturación. Tu equipo no tiene que aprender a trabajar de otra forma.",
       },
       {
-        question: "¿Cómo es lo de la página web?",
+        question: "¿Y si también necesito página web?",
         answer:
-          "La diseñamos con los colores, el logo y el tono de tu marca, la conectamos a tu propio dominio y no pagas mensualidades tipo Wix. Te entregamos un manual de uso y los cambios los vemos por WhatsApp.",
+          "La hago conectada a tu sistema: lo que el cliente pide, reserva o cotiza en tu página te llega ordenado. Con tu marca, en tu propio dominio y sin mensualidades tipo Wix.",
       },
     ],
   },
@@ -576,10 +632,11 @@ about: {
 
   finalCta: {
     kicker: "Te escuchamos",
+    person: "Te responde Cindy, no un bot.",
     title: "Queremos saber",
     highlight: "qué te gustaría dejar de hacer a mano.",
-    text: "Elige lo que más te pesa y nos llega por WhatsApp. Te respondemos con calma y sin compromiso.",
-    options: ["Responder los mismos mensajes", "Hacer cotizaciones", "Llevar pedidos e inventario", "Perseguir pagos", "Agendar citas", "Conseguir clientes con mi página"],
+    text: "Elige lo que más te pesa y nos llega por WhatsApp. Te respondemos con calma.",
+    options: ["Responder los mismos mensajes", "Hacer cotizaciones", "Llevar pedidos e inventario", "Perseguir pagos", "Agendar citas", "Que mi página me mande pedidos"],
     hint: "Puedes elegir varias, o escribirnos lo que sea.",
     button: "Contárselo a clew",
     message: "Hola, vi la página de clew. Me gustaría dejar de hacer a mano: ",

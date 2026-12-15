@@ -59,7 +59,7 @@ export function Hero({ t }: { t: Content }) {
       </header>
 
       <ReplayIntro label={t.hero.replay} />
-      <HeroThread hint={t.hero.threadHint} hintTouch={t.hero.threadHintTouch} words={t.hero.tangleWords} def={t.hero.clewDef} />
+      <HeroThread hint={t.hero.threadHint} hintTouch={t.hero.threadHintTouch} words={t.hero.tangleWords} def={t.hero.clewDef} nodes={t.hero.nodes} />
 
       <section
         id="inicio"

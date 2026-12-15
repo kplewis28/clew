@@ -4,7 +4,7 @@ import { Section, SectionHeading } from "./Section";
 
 export function Steps({ t }: { t: Content }) {
   return (
-    <Section id="como-funciona" tone="sand">
+    <Section id="como-funciona" tone="cream">
       <SectionHeading title={t.steps.title} highlight={t.steps.highlight} />
 
       <ol className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-8">

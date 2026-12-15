@@ -4,15 +4,14 @@ import { Cases } from "@/components/Cases";
 import { Faq } from "@/components/Faq";
 import { FinalCta } from "@/components/FinalCta";
 import { ContactBar } from "@/components/ContactBar";
+import { Flow } from "@/components/Flow";
+import { People } from "@/components/People";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { HeroIntro } from "@/components/HeroIntro";
 import { Marquee } from "@/components/Marquee";
-import { Products } from "@/components/Products";
-import { ReviewsPromo } from "@/components/ReviewsPromo";
 import { Services } from "@/components/Services";
 import { Steps } from "@/components/Steps";
-import { Trust } from "@/components/Trust";
 import { Testimonials } from "@/components/Testimonials";
 import { dictionaries } from "@/content";
 import { brand, isLocale, siteUrl } from "@/content/config";
@@ -91,13 +90,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <main>
         <Hero t={t} />
         <Marquee t={t} />
+        <Flow t={t} />
         <Cases t={t} />
-        <ReviewsPromo lang={lang} />
+        <People t={t} />
         <Testimonials t={t} />
         <Services t={t} />
         <Steps t={t} />
-        <Trust t={t} />
-        <Products t={t} />
         <About t={t} />
         <Faq t={t} />
         <FinalCta t={t} />

@@ -60,6 +60,11 @@ export const en: Content = {
     replay: "Watch intro",
     tangleWords: ["orders", "WhatsApp", "invoices", "Excel", "quotes", "inventory", "bookings", "payments", "emails", "to-dos"],
     clewDef: { word: "clew", phon: "/kloo/", text: "The thread that guides you out of a maze." },
+    nodes: [
+      { tag: "Orders", problem: "Orders get lost between chats.", solution: "They land on a board on their own, with date and payment." },
+      { tag: "Quotes", problem: "Every quote takes you an hour.", solution: "It goes out in minutes with your prices, straight to WhatsApp." },
+      { tag: "Payments", problem: "You chase payments one by one.", solution: "Reminders go out on their own and you see who owes you." },
+    ],
     threadHint: "Run your cursor through the tangle",
     live: {
       time: "11:47 p.m.",
@@ -88,13 +93,13 @@ export const en: Content = {
     titleMid: "everything",
     titleHighlight: "by hand.",
     subtitle:
-      "We design websites and systems made for your business, so you get your time back.",
+      "We build custom systems for your orders, quotes and payments, so your business doesn't depend on WhatsApp.",
     note: "Message us on WhatsApp and we'll talk it through.",
     casesLink: "See real cases",
     cta: "Tell us what slows you down",
     ctaMessage: "Hi, I saw the clew website. What takes up most of my time in my business is: ",
-    checkLink: "Already have a website? Check it for free",
-    checkHref: "/en/revisar",
+    checkLink: "See how it works",
+    checkHref: "#como-funciona-sistema",
     trustLine: "The first conversation is free · Real cases in Switzerland",
     photoAlt: "Illustrative AI-generated image: a consultant talks with a business owner at a work table",
     chips: [
@@ -104,7 +109,39 @@ export const en: Content = {
     ],
   },
 
-  marquee: ["Websites", "Custom systems", "Google profile", "Our own tools"],
+  marquee: ["Orders", "Quotes", "Inventory", "Payments", "Scheduling", "Reports"],
+
+  flow: {
+    kicker: "How it works",
+    title: "What comes in messy",
+    highlight: "goes out in order.",
+    subtitle: "I don't sell generic software. I take what lives in your WhatsApp, your spreadsheet or your notebook today and turn it into a system your team understands on day one.",
+    steps: [
+      { label: "01 · Today", title: "It arrives on WhatsApp", chat: [], text: "Your customer writes like always." },
+      { label: "02 · Your system", title: "It's logged on its own", chat: [], text: "Customer, product, date and payment in one place. Nobody copies anything by hand." },
+      { label: "03 · You", title: "It reminds you in time", chat: [], text: "Delivery and payment reminders that go out on their own, with your name." },
+    ],
+    demo: {
+      contact: "Laura · customer",
+      messages: [
+        { text: "Hi! can you save me 2 mango cakes for the 24th?", time: "9:41 p.m." },
+        { text: "just paid, sending the receipt 🙌", time: "9:43 p.m." },
+      ],
+      order: "Order #015",
+      rows: [
+        { label: "Customer", value: "Laura M." },
+        { label: "Product", value: "2 mango cakes" },
+        { label: "Delivery", value: "Dec 24" },
+        { label: "Payment", value: "Received ✓" },
+      ],
+      stamp: "Logged",
+      alerts: [
+        { time: "Dec 23 · 9:00 a.m.", text: "Reminder sent to Laura: “Your order ships tomorrow”" },
+        { time: "Today", text: "15 December orders · 0 unpaid" },
+      ],
+      replay: "Watch again",
+    },
+  },
 
   statement: {
     title: "Your processes are unique.",
@@ -127,6 +164,21 @@ export const en: Content = {
         text: "Serve more clients without hiring just for data entry.",
       },
     ],
+  },
+
+  people: {
+    kicker: "Who it's for",
+    title: "For people who work with their hands,",
+    highlight: "not with a computer.",
+    subtitle: "You do what you're good at. The system logs, quotes, reminds and collects.",
+    items: [
+      { photo: "/personas/pintor.jpg", alt: "Painter in red overalls painting a wall yellow", who: "Painters and contractors", system: "Quotes that send themselves" },
+      { photo: "/personas/tienda.jpg", alt: "Woman checking orders on her phone next to a notebook", who: "Shops that sell on WhatsApp", system: "Orders logged on their own" },
+      { photo: "/personas/bodega.jpg", alt: "Worker checking stock in a warehouse", who: "Warehouses and distributors", system: "Inventory always up to date" },
+      { photo: "/personas/limpieza.jpg", alt: "Woman cleaning the floor of a home", who: "Home services", system: "Scheduling and reminders" },
+    ],
+    tag: "Their system",
+    note: "Illustrative photos.",
   },
 
   services: {
@@ -568,6 +620,7 @@ about: {
 
   finalCta: {
     kicker: "We're listening",
+    person: "Cindy answers you, not a bot.",
     title: "We want to know",
     highlight: "what you'd like to stop doing by hand.",
     text: "Pick what weighs on you most and it reaches us on WhatsApp. We'll get back to you calmly, with no commitment.",

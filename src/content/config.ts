@@ -5,7 +5,7 @@ export const brand = {
   // WhatsApp de Cindy: indicativo de Colombia (57) + 3008438670, sin "+" ni espacios.
   whatsappNumber: "573008438670",
   social: {
-    instagram: "https://www.instagram.com/clew.pymes/",
+    instagram: "https://www.instagram.com/heyclew/",
     tiktok: "https://www.tiktok.com/@clew.pymes",
     threads: "https://www.threads.com/@clew.pymes",
     linkedin: "https://www.linkedin.com/company/heyclew",
